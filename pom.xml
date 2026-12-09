@@ -109,11 +109,6 @@
 					<layout>p2</layout>
 					<url>https://download.eclipse.org/eclipse/updates/4.42</url>
 				</repository>
-				<repository>
-					<id>milestone</id>
-					<layout>p2</layout>
-					<url>https://download.eclipse.org/eclipse/updates/4.42-I-builds/I20261125-2300</url>
-				</repository>
 			</repositories>
 			<modules>
 				<module>jdt-patch/e442/org.eclipse.jdt.core</module>

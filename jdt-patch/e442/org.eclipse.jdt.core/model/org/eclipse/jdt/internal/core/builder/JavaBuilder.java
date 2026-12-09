@@ -895,12 +895,12 @@ private Set<IProject> collectDependents() {
 		if (!JavaProject.hasJavaNature(project)) {
 			continue;
 		}
-		var jProject = (JavaProject) JavaCore.create(project);
+		JavaProject jProject = (JavaProject) JavaCore.create(project);
 		try {
 			for (IClasspathEntry entry : jProject.getResolvedClasspath()) {
 				if (entry.getEntryKind() == IClasspathEntry.CPE_PROJECT) {
 					IProject required = root.getProject(entry.getPath().lastSegment());
-					directDependents.computeIfAbsent(required, k -> new ArrayList<>()).add(project);
+					directDependents.computeIfAbsent(required, _ -> new ArrayList<>()).add(project);
 				}
 			}
 		} catch (JavaModelException e) {
