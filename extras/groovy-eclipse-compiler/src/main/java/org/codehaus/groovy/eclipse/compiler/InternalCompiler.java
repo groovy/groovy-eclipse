@@ -18,7 +18,7 @@ package org.codehaus.groovy.eclipse.compiler;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
-import org.codehaus.plexus.logging.Logger;
+import org.slf4j.Logger;
 import org.eclipse.jdt.core.compiler.CompilationProgress;
 import org.eclipse.jdt.internal.compiler.batch.Main;
 

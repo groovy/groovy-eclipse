@@ -61,6 +61,8 @@ import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.component.annotations.Requirement;
 import org.codehaus.plexus.util.Os;
 import org.codehaus.plexus.util.cli.CommandLineUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Allows the use of the Groovy-Eclipse compiler through Maven.
@@ -71,6 +73,8 @@ import org.codehaus.plexus.util.cli.CommandLineUtils;
 public class GroovyEclipseCompiler extends AbstractCompiler {
 
     // IMPORTANT!!! This class must not reference any JDT classes directly.  It must be loadable even if batch compiler is absent.
+
+    private static final Logger log = LoggerFactory.getLogger(GroovyEclipseCompiler.class);
 
     private static final String PROBLEM_SEPARATOR = "----------\r?\n";
 
@@ -113,7 +117,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
 
         String[] args = createCommandLine(config);
         if (args.length == 0) {
-            getLogger().info("Nothing to compile - all classes are up to date");
+            log.info("Nothing to compile - all classes are up to date");
             return new CompilerResult(true, Collections.EMPTY_LIST);
         }
 
@@ -122,8 +126,8 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
         }
 
         StringWriter out = new StringWriter();
-        if (verbose) getLogger().info("Compiler arguments: " + Arrays.toString(args));
-        InternalCompiler.Result result = InternalCompiler.doCompile(args, out, getLogger(), verbose);
+        if (verbose) log.info("Compiler arguments: " + Arrays.toString(args));
+        InternalCompiler.Result result = InternalCompiler.doCompile(args, out, log, verbose);
 
         List<CompilerMessage> messages = parseMessages(result.success ? 0 : 1, out.getBuffer().toString(), config.isShowWarnings() || config.isVerbose());
         if (!result.success) {
@@ -157,7 +161,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
             }
 
             if (verbose) {
-                getLogger().info("Looking for sources in source root: " + sourceRoot);
+                log.info("Looking for sources in source root: " + sourceRoot);
             }
             try {
                 staleSources.addAll(scanner.getIncludedSources(sourcePath, outputDirectory));
@@ -216,15 +220,15 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
             return new String[0];
         }
 
-        getLogger().info("Using Groovy-Eclipse compiler to compile both Java and Groovy files");
-        if (getLogger().isDebugEnabled()) getLogger().debug(String.format("Compiling %d source file%s to %s", sourceFilesCount, (sourceFilesCount == 1 ? "" : "s"), destinationDir.getAbsolutePath()));
+        log.info("Using Groovy-Eclipse compiler to compile both Java and Groovy files");
+        if (log.isDebugEnabled()) log.debug(String.format("Compiling %d source file%s to %s", sourceFilesCount, (sourceFilesCount == 1 ? "" : "s"), destinationDir.getAbsolutePath()));
 
         Map<String, String> args = new LinkedHashMap<String, String>() {
             private static final long serialVersionUID = 5695257757307065197L;
             @Override
             public String put(String k, String v) {
-                if (containsKey(k) && getLogger().isDebugEnabled()) {
-                    getLogger().debug(String.format("Replacing compiler argument \"%s\" old value: %s with: %s", k, get(k), v));
+                if (containsKey(k) && log.isDebugEnabled()) {
+                    log.debug(String.format("Replacing compiler argument \"%s\" old value: %s with: %s", k, get(k), v));
                 }
                 return super.put(k, v);
             }
@@ -237,7 +241,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
 
         String cp = getPathString(filterEntries(config.getClasspathEntries()));
         if (verbose) {
-            getLogger().info("Classpath: " + cp);
+            log.info("Classpath: " + cp);
         }
         if (isNotBlank(cp)) {
             args.put("-cp", cp.trim());
@@ -245,7 +249,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
 
         String mp = getPathString(filterEntries(config.getModulepathEntries()));
         if (verbose) {
-            getLogger().info("Modulepath: " + mp);
+            log.info("Modulepath: " + mp);
         }
         if (isNotBlank(mp)) {
             args.put("-p", mp.trim());
@@ -360,7 +364,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
             }
         }
         if (args.remove("--patch-module") != null) { // https://github.com/groovy/groovy-eclipse/issues/987
-            if (verbose) getLogger().info("Skipping unsupported command-line argument \"--patch-module\"");
+            if (verbose) log.info("Skipping unsupported command-line argument \"--patch-module\"");
         }
 
         for (File sourceFile : config.getSourceFiles()) {
@@ -394,7 +398,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
 
             cli.addArguments(new String[] {"-jar", groovyEclipseLocation});
 
-            if (verbose) getLogger().info("Compiler arguments: " + Arrays.toString(args));
+            if (verbose) log.info("Compiler arguments: " + Arrays.toString(args));
             File argumentsFile = createFileWithArguments(args, config.getOutputLocation());
             cli.addArguments(new String[] {"@" + argumentsFile.getCanonicalPath()});
         } catch (IOException e) {
@@ -404,7 +408,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
         CommandLineUtils.StringStreamConsumer out = new CommandLineUtils.StringStreamConsumer();
         CommandLineUtils.StringStreamConsumer err = new CommandLineUtils.StringStreamConsumer();
 
-        if (getLogger().isDebugEnabled()) {
+        if (log.isDebugEnabled()) {
             File commandLineFile = new File(config.getOutputLocation(), "greclipse." + (Os.isFamily(Os.FAMILY_WINDOWS) ? "bat" : "sh"));
             try {
                 fileWrite(commandLineFile.getAbsolutePath(), cli.toString().replaceAll("'", ""));
@@ -412,11 +416,11 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
                     Runtime.getRuntime().exec(new String[] {"chmod", "a+x", commandLineFile.getAbsolutePath()});
                 }
             } catch (IOException e) {
-                getLogger().warn("Unable to write '" + commandLineFile.getName() + "' debug script file", e);
+                log.warn("Unable to write '" + commandLineFile.getName() + "' debug script file", e);
             }
         }
 
-        getLogger().info(verbose ? cli.toString() : "Compiling in a forked process using " + groovyEclipseLocation);
+        log.info(verbose ? cli.toString() : "Compiling in a forked process using " + groovyEclipseLocation);
 
         int returnCode;
         try {
@@ -433,7 +437,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
                 throw new CompilerException("Unknown error trying to execute the external compiler: " + EOL + cli.toString());
             }
         } else if (isNotBlank(err.getOutput())) {
-            getLogger().warn("Error output from groovy-eclipse compiler:" + EOL + err.getOutput());
+            log.warn("Error output from groovy-eclipse compiler:" + EOL + err.getOutput());
         }
 
         return new CompilerResult(returnCode == 0, messages);
@@ -538,7 +542,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
      */
     private File createFileWithArguments(final String[] args, final String outputDirectory) throws IOException {
         File tempFile;
-        if (getLogger().isDebugEnabled()) {
+        if (log.isDebugEnabled()) {
             tempFile = File.createTempFile(GroovyEclipseCompiler.class.getName(), ".txt", new File(outputDirectory));
         } else {
             tempFile = File.createTempFile(GroovyEclipseCompiler.class.getName(), ".txt");
@@ -581,11 +585,11 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
             try {
                 file = new File(URLDecoder.decode(loc.getPath(), "UTF-8"));
             } catch (UnsupportedEncodingException e) {
-                getLogger().warn("Unsupported Encoding for URL: " + loc, e);
+                log.warn("Unsupported Encoding for URL: " + loc, e);
                 file = new File(loc.getPath());
             }
             if (verbose) {
-                getLogger().info("Found location <" + file.getPath() + "> for className <" + className + ">");
+                log.info("Found location <" + file.getPath() + "> for className <" + className + ">");
             }
             return file.getPath();
         } else {
@@ -601,16 +605,16 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
             try {
                 CommandLineUtils.StringStreamConsumer out = new CommandLineUtils.StringStreamConsumer();
                 int exitCode = CommandLineUtils.executeCommandLine(cli, out, out);
-                if (exitCode == 0) { getLogger().debug(out.getOutput());
+                if (exitCode == 0) { log.debug(out.getOutput());
                     Pattern p = Pattern.compile("\\d+(\\.\\d+)?");
                     Matcher m = p.matcher(out.getOutput());
                     if (m.find()) {
                         return m.group();
                     }
                 }
-                getLogger().warn("Failed to auto-detect version of 'java' executable");
+                log.warn("Failed to auto-detect version of 'java' executable");
             } catch (Exception e) {
-                getLogger().warn("Failed to auto-detect version of 'java' executable", e);
+                log.warn("Failed to auto-detect version of 'java' executable", e);
             }
         }
 
@@ -656,7 +660,7 @@ public class GroovyEclipseCompiler extends AbstractCompiler {
         } catch (IOException ignore) {
         }
 
-        getLogger().warn("Failed to auto-detect location of 'java' executable");
+        log.warn("Failed to auto-detect location of 'java' executable");
         return "java";
     }
 
