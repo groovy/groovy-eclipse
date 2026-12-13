@@ -452,7 +452,7 @@ final class TypeCompletionTests2 extends CompletionTestSuite {
 
     @Test // https://github.com/groovy/groovy-eclipse/issues/177
     void testTypeCompletionForClassAnnotation() {
-        setJavaPreference(PreferenceConstants.ORGIMPORTS_IMPORTORDER, '\\#;java;javax;groovy;groovyx;;')
+        setJavaPreference(PreferenceConstants.ORGIMPORTS_IMPORTORDER, '\\#;java;groovy;;')
 
         String contents = '''\
             |import static org.mockito.Mockito.mock
@@ -463,10 +463,10 @@ final class TypeCompletionTests2 extends CompletionTestSuite {
             |final class WeakReferenceSetTests {
             |  @Test
             |  void testAddAndEmpty() {
-            |    WeakReferenceSet set = new WeakReferenceSet()
-            |    assert set.empty
+            |    def set = new WeakReferenceSet()
+            |    assert set.isEmpty()
             |    set << mock(ConcreteType)
-            |    assert !set.empty
+            |    assert !set.isEmpty()
             |  }
             |}
             |'''.stripMargin()
@@ -481,10 +481,10 @@ final class TypeCompletionTests2 extends CompletionTestSuite {
             |final class WeakReferenceSetTests {
             |  @Test
             |  void testAddAndEmpty() {
-            |    WeakReferenceSet set = new WeakReferenceSet()
-            |    assert set.empty
+            |    def set = new WeakReferenceSet()
+            |    assert set.isEmpty()
             |    set << mock(ConcreteType)
-            |    assert !set.empty
+            |    assert !set.isEmpty()
             |  }
             |}
             |'''.stripMargin()

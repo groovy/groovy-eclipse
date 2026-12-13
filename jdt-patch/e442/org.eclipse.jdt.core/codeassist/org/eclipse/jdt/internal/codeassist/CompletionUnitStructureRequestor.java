@@ -1,5 +1,6 @@
+// GROOVY PATCHED
 /*******************************************************************************
- * Copyright (c) 2008, 2020 IBM Corporation and others.
+ * Copyright (c) 2008, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
@@ -207,7 +208,7 @@ public class CompletionUnitStructureRequestor extends CompilationUnitStructureRe
 	}
 
 	protected static boolean hasEmptyName(TypeReference reference, ASTNode assistNode) {
-		if (reference == null) return false;
+		if (reference == null || assistNode == null) return false; // GROOVY add
 
 		// https://bugs.eclipse.org/bugs/show_bug.cgi?id=397070
 		if (reference != assistNode &&

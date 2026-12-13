@@ -1990,6 +1990,7 @@ public final class CompletionEngine
 		if (this.monitor != null) this.monitor.beginTask(Messages.engine_completing, IProgressMonitor.UNKNOWN);
 		this.requestor.beginReporting();
 		boolean contextAccepted = false;
+		CompilationUnitDeclaration unit = null;
 		try {
 			this.fileName = sourceUnit.getFileName();
 			this.actualCompletionPosition = completionPosition - 1;
@@ -2001,9 +2002,8 @@ public final class CompletionEngine
 
 			// for now until we can change the UI.
 			CompilationResult result = new CompilationResult(sourceUnit, 1, 1, this.compilerOptions.maxProblemsPerUnit);
-			CompilationUnitDeclaration parsedUnit = this.parser.dietParse(sourceUnit, result, this.actualCompletionPosition);
+			CompilationUnitDeclaration parsedUnit = unit = this.parser.dietParse(sourceUnit, result, this.actualCompletionPosition);
 
-			//		boolean completionNodeFound = false;
 			if (parsedUnit != null) {
 				if(DEBUG) {
 					trace("COMPLETION - Diet AST :"); //$NON-NLS-1$
@@ -2016,7 +2016,6 @@ public final class CompletionEngine
 					if (this.moduleDeclaration instanceof CompletionOnModuleDeclaration) {
 						contextAccepted = true;
 						buildContext(parsedUnit.moduleDeclaration, null, parsedUnit, null, null);
-						//this.requestor.setIgnored(CompletionProposal.MODULE_DECLARATION, false); //TODO: Hack until ui fixes this issue.
 						if(!this.requestor.isIgnored(CompletionProposal.MODULE_DECLARATION)) {
 							proposeModuleName(parsedUnit);
 						}
@@ -2087,7 +2086,6 @@ public final class CompletionEngine
 							}
 						}
 					} catch (CompletionNodeFound e) {
-						//					completionNodeFound = true;
 						if (e.astNode != null) {
 							// if null then we found a problem in the completion node
 							if(DEBUG) {
@@ -2219,7 +2217,6 @@ public final class CompletionEngine
 							parsedUnit.resolve();
 						}
 					} catch (CompletionNodeFound e) {
-						//					completionNodeFound = true;
 						if (e.astNode != null) {
 							// if null then we found a problem in the completion node
 							if(DEBUG) {
@@ -2262,28 +2259,18 @@ public final class CompletionEngine
 					this.printDebug(this.problem);
 				}
 			}
-			/* Ignore package, import, class & interface keywords for now...
-					if (!completionNodeFound) {
-						if (parsedUnit == null || parsedUnit.types == null) {
-							// this is not good enough... can still be trying to define a second type
-							CompletionScanner scanner = (CompletionScanner) this.parser.scanner;
-							setSourceRange(scanner.completedIdentifierStart, scanner.completedIdentifierEnd);
-							findKeywords(scanner.completionIdentifier, mainDeclarations, null);
-						}
-						// currently have no way to know if extends/implements are possible keywords
-					}
-			*/
 		} catch (IndexOutOfBoundsException | InvalidCursorLocation | AbortCompilation | CompletionNodeFound e){ // internal failure - bugs 5618
 			if(DEBUG) {
 				trace("Exception caught by CompletionEngine:", e); //$NON-NLS-1$
 			}
 		} finally {
 			if(!contextAccepted) {
-				contextAccepted = true;
 				InternalCompletionContext context = new InternalCompletionContext();
 				context.setTokenKind(CompletionContext.TOKEN_KIND_UNKNOWN);
 				context.setOffset(completionPosition - this.offset);
-				if (this.requestor.isExtendedContextRequired()) context.setExtended();
+				if (this.requestor.isExtendedContextRequired()) //context.setExtended(); GROOVY
+					context.setExtendedData(root, unit, this.lookupEnvironment, this.unitScope, this.parser.enclosingNode, this.parser.assistNodeParent, this.owner, this.parser);
+				// GROOVY end
 				this.requestor.acceptContext(context);
 			}
 			this.requestor.endReporting();
@@ -2482,7 +2469,6 @@ public final class CompletionEngine
 							compilationUnit.resolve();
 						}
 					} catch (CompletionNodeFound e) {
-						//					completionNodeFound = true;
 						if (e.astNode != null) {
 							// if null then we found a problem in the completion node
 							contextAccepted =

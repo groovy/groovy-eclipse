@@ -194,25 +194,24 @@ public class GroovyCompilationUnit extends CompilationUnit {
             }
 
             // generate structure and compute syntax problems if needed
-            GroovyCompilationUnitStructureRequestor requestor = new GroovyCompilationUnitStructureRequestor(this, (CompilationUnitElementInfo) info, newElements);
+            var requestor = new GroovyCompilationUnitStructureRequestor(this, (CompilationUnitElementInfo) info, newElements);
             JavaModelManager.PerWorkingCopyInfo perWorkingCopyInfo = getPerWorkingCopyInfo();
             IJavaProject project = getJavaProject();
 
             boolean createAST;
             boolean resolveBindings;
             int reconcileFlags;
-            HashMap problems;
-            if (info instanceof ASTHolderCUInfo) {
-                ASTHolderCUInfo astHolder = (ASTHolderCUInfo) info;
-                createAST = astHolder.astLevel != NO_AST;
-                resolveBindings = astHolder.resolveBindings;
-                reconcileFlags = astHolder.reconcileFlags;
-                problems = (HashMap) astHolder.problems;
+            Map<String, CategorizedProblem[]> problems;
+            if (info instanceof ASTHolderCUInfo cuInfo) {
+                createAST       = cuInfo.astLevel != NO_AST;
+                resolveBindings = cuInfo.resolveBindings;
+                reconcileFlags  = cuInfo.reconcileFlags;
+                problems        = cuInfo.problems;
             } else {
-                createAST = false;
+                createAST       = false;
                 resolveBindings = false;
-                reconcileFlags = 0;
-                problems = null;
+                reconcileFlags  = 0;
+                problems        = null;
             }
             boolean hasJavaNature = (project != null && JavaProject.hasJavaNature(project.getProject()));
             boolean computeProblems = (hasJavaNature && perWorkingCopyInfo != null && perWorkingCopyInfo.isActive());
@@ -484,13 +483,23 @@ public class GroovyCompilationUnit extends CompilationUnit {
 
     @Override
     protected void codeComplete(ICompilationUnit unit, ICompilationUnit skip, int position, CompletionRequestor requestor, WorkingCopyOwner owner, ITypeRoot typeRoot, IProgressMonitor monitor)
-            throws JavaModelException {
-        // allow a delegate to perform completion if required
-        // this is used by the grails plugin when editing in gsp editor
-        ICodeCompletionDelegate delegate = Adapters.adapt(this, ICodeCompletionDelegate.class);
+              throws JavaModelException { assert unit == this;
+        // allow a delegate to perform completion if required;
+        // used by the grails plugin when editing in gsp files
+        var delegate = Adapters.adapt(unit, ICodeCompletionDelegate.class);
         if (delegate != null && delegate.shouldCodeComplete(requestor, typeRoot)) {
             delegate.codeComplete(unit, skip, position, requestor, owner, typeRoot, monitor);
         } else {
+            if (!requestor.isExtendedContextRequired()) {
+                int offset = position;
+                var source = unit.getContents();
+                if (source != null && source.length > offset) {
+                    while (offset > 0) { char c = source[--offset];
+                        if (c == '@') requestor.setRequireExtendedContext(true);
+                        if (c != '.' && !Character.isJavaIdentifierPart(c)) break;
+                    }
+                }
+            }
             super.codeComplete(unit, skip, position, requestor, owner, typeRoot, monitor);
         }
     }
