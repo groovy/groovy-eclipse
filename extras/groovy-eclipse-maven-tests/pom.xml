@@ -17,23 +17,16 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<version>4.13.2</version>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.apache.logging.log4j</groupId>
-			<artifactId>log4j</artifactId>
-			<version>2.20.0</version>
-			<scope>runtime</scope>
-			<type>pom</type>
-		</dependency>
-		<dependency>
 			<groupId>org.codehaus.groovy</groupId>
 			<artifactId>groovy</artifactId>
 			<classifier>indy</classifier>
 			<version>3.0.25</version>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.13.2</version>
+			<scope>test</scope>
 		</dependency>
 	</dependencies>
 
@@ -42,13 +35,12 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.11.0</version>
+				<version>3.16.0</version>
 				<configuration>
 					<compilerId>groovy-eclipse-compiler</compilerId>
-					<compilerArguments>
-						<!--configScript></configScript-->
-						<indy/>
-					</compilerArguments>
+					<compilerArgs>
+						<arg>-indy</arg>
+					</compilerArgs>
 					<includes>
 						<include>**/*.groovy</include>
 						<include>**/*.java</include>
@@ -63,12 +55,12 @@
 					<dependency>
 						<groupId>org.codehaus.groovy</groupId>
 						<artifactId>groovy-eclipse-compiler</artifactId>
-						<version>3.9.0</version>
+						<version>3.9.2</version>
 					</dependency>
 					<dependency>
 						<groupId>org.codehaus.groovy</groupId>
 						<artifactId>groovy-eclipse-batch</artifactId>
-						<version>3.0.25-01</version>
+						<version>3.0.25-07</version>
 					</dependency>
 				</dependencies>
 			</plugin>

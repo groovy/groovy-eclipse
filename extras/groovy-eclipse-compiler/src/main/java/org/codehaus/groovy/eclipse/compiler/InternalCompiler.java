@@ -1,5 +1,5 @@
 /*
- * Copyright 2009-2023 the original author or authors.
+ * Copyright 2009-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,6 @@ package org.codehaus.groovy.eclipse.compiler;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
-import org.codehaus.plexus.logging.Logger;
 import org.eclipse.jdt.core.compiler.CompilationProgress;
 import org.eclipse.jdt.internal.compiler.batch.Main;
 
@@ -40,12 +39,17 @@ class InternalCompiler extends CompilationProgress {
         }
     }
 
-    private Logger logger;
-    private boolean verbose;
+    static Result doCompile(String[] args, StringWriter out, LoggingAdapter logger) {
+        Main main = new Main(new PrintWriter(out), new PrintWriter(out), /*systemExit:*/ false, /*options:*/ null, new InternalCompiler(logger));
+        return new Result(main.compile(args), main.globalErrorsCount, main.globalWarningsCount);
+    }
 
-    InternalCompiler(Logger logger, boolean verbose) {
+    //--------------------------------------------------------------------------
+
+    private LoggingAdapter logger;
+
+    InternalCompiler(LoggingAdapter logger) {
         this.logger = logger;
-        this.verbose = verbose;
     }
 
     private int count = 0;
@@ -56,9 +60,7 @@ class InternalCompiler extends CompilationProgress {
 
     @Override
     public void done() {
-        if (verbose) {
-            logger.info("Compilation complete.  Compiled " + count + " files.");
-        }
+        logger.extra("Compilation complete.  Compiled " + count + " files.");
     }
 
     @Override
@@ -72,15 +74,8 @@ class InternalCompiler extends CompilationProgress {
 
     @Override
     public void worked(int workIncrement, int remainingWork) {
-        if (verbose) {
-            String file = remainingWork == 1 ? "file" : "files";
-            logger.info(remainingWork + " " + file + " left.");
-            count += 1;
-        }
-    }
-
-    static Result doCompile(String[] args, StringWriter out, Logger logger, boolean verbose) {
-        Main main = new Main(new PrintWriter(out), new PrintWriter(out), /*systemExit:*/ false, /*options:*/ null, new InternalCompiler(logger, verbose));
-        return new Result(main.compile(args), main.globalErrorsCount, main.globalWarningsCount);
+        String file = remainingWork == 1 ? "file" : "files";
+        logger.extra(remainingWork + " " + file + " left.");
+        count += 1;
     }
 }
