@@ -96,6 +96,14 @@
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-plugin-plugin</artifactId>
+				<version>3.16.0</version>
+				<configuration>
+					<goalPrefix>groovy-eclipse-compiler</goalPrefix>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-enforcer-plugin</artifactId>
 				<version>3.7.0</version>
 				<executions>
@@ -110,7 +118,7 @@
 									<version>[1.8.0,)</version>
 								</requireJavaVersion>
 								<requireMavenVersion>
-									<version>[3.0.0,)</version>
+									<version>[3.9.0,)</version>
 								</requireMavenVersion>
 								<!-- TODO: maven-compiler-plugin [3.6.2,) or tycho-compiler-plugin [1.5.0,) -->
 							</rules>
