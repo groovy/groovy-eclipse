@@ -7,7 +7,7 @@
 			<implementation>org.codehaus.groovy.eclipse.compiler.GroovyEclipseCompiler</implementation>
 			<isolated-realm>false</isolated-realm>
 		</component>
-		<!-- https://maven.apache.org/ref/3.6.0/maven-core/default-bindings.html -->
+		<!-- https://maven.apache.org/ref/3.9.16/maven-core/default-bindings.html -->
 		<component>
 			<role>org.apache.maven.lifecycle.mapping.LifecycleMapping</role>
 			<role-hint>jar</role-hint>
@@ -21,28 +21,28 @@
 								org.codehaus.groovy:groovy-eclipse-compiler:add-groovy-build-paths
 							</initialize>
 							<process-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:resources
 							</process-resources>
 							<compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile
 							</compile>
 							<process-test-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:testResources
 							</process-test-resources>
 							<test-compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile
 							</test-compile>
 							<test>
-								org.apache.maven.plugins:maven-surefire-plugin:3.1.0:test
+								org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test
 							</test>
 							<package>
-								org.apache.maven.plugins:maven-jar-plugin:3.3.0:jar
+								org.apache.maven.plugins:maven-jar-plugin:3.5.0:jar
 							</package>
 							<install>
-								org.apache.maven.plugins:maven-install-plugin:3.1.1:install
+								org.apache.maven.plugins:maven-install-plugin:3.1.4:install
 							</install>
 							<deploy>
-								org.apache.maven.plugins:maven-deploy-plugin:3.1.1:deploy
+								org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy
 							</deploy>
 						</phases>
 					</lifecycle>
@@ -62,28 +62,28 @@
 								org.codehaus.groovy:groovy-eclipse-compiler:add-groovy-build-paths
 							</initialize>
 							<process-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:resources
 							</process-resources>
 							<compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile
 							</compile>
 							<process-test-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:testResources
 							</process-test-resources>
 							<test-compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile
 							</test-compile>
 							<test>
-								org.apache.maven.plugins:maven-surefire-plugin:3.1.0:test
+								org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test
 							</test>
 							<package>
-								org.apache.maven.plugins:maven-war-plugin:3.3.2:war
+								org.apache.maven.plugins:maven-war-plugin:3.5.1:war
 							</package>
 							<install>
-								org.apache.maven.plugins:maven-install-plugin:3.1.1:install
+								org.apache.maven.plugins:maven-install-plugin:3.1.4:install
 							</install>
 							<deploy>
-								org.apache.maven.plugins:maven-deploy-plugin:3.1.1:deploy
+								org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy
 							</deploy>
 						</phases>
 					</lifecycle>
@@ -103,28 +103,28 @@
 								org.codehaus.groovy:groovy-eclipse-compiler:add-groovy-build-paths
 							</initialize>
 							<process-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:resources
 							</process-resources>
 							<compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile
 							</compile>
 							<process-test-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:testResources
 							</process-test-resources>
 							<test-compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile
 							</test-compile>
 							<test>
-								org.apache.maven.plugins:maven-surefire-plugin:3.1.0:test
+								org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test
 							</test>
 							<package>
-								org.apache.maven.plugins:maven-rar-plugin:3.0.0:rar
+								org.apache.maven.plugins:maven-rar-plugin:3.1.0:rar
 							</package>
 							<install>
-								org.apache.maven.plugins:maven-install-plugin:3.1.1:install
+								org.apache.maven.plugins:maven-install-plugin:3.1.4:install
 							</install>
 							<deploy>
-								org.apache.maven.plugins:maven-deploy-plugin:3.1.1:deploy
+								org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy
 							</deploy>
 						</phases>
 					</lifecycle>
@@ -144,28 +144,28 @@
 								org.codehaus.groovy:groovy-eclipse-compiler:add-groovy-build-paths
 							</initialize>
 							<process-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:resources
 							</process-resources>
 							<compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile
 							</compile>
 							<process-test-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:testResources
 							</process-test-resources>
 							<test-compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile
 							</test-compile>
 							<test>
-								org.apache.maven.plugins:maven-surefire-plugin:3.1.0:test
+								org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test
 							</test>
 							<package>
-								org.apache.maven.plugins:maven-ejb-plugin:3.2.1:ejb
+								org.apache.maven.plugins:maven-ejb-plugin:3.3.0:ejb
 							</package>
 							<install>
-								org.apache.maven.plugins:maven-install-plugin:3.1.1:install
+								org.apache.maven.plugins:maven-install-plugin:3.1.4:install
 							</install>
 							<deploy>
-								org.apache.maven.plugins:maven-deploy-plugin:3.1.1:deploy
+								org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy
 							</deploy>
 						</phases>
 					</lifecycle>
@@ -185,32 +185,31 @@
 								org.codehaus.groovy:groovy-eclipse-compiler:add-groovy-build-paths
 							</initialize>
 							<process-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:resources
 							</process-resources>
 							<compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile
 							</compile>
 							<process-classes>
-								org.apache.maven.plugins:maven-plugin-plugin:3.2:descriptor
+								org.apache.maven.plugins:maven-plugin-plugin:3.15.2:descriptor
 							</process-classes>
 							<process-test-resources>
-								org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources
+								org.apache.maven.plugins:maven-resources-plugin:3.4.0:testResources
 							</process-test-resources>
 							<test-compile>
-								org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile
+								org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile
 							</test-compile>
 							<test>
-								org.apache.maven.plugins:maven-surefire-plugin:3.1.0:test
+								org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test
 							</test>
 							<package>
-								org.apache.maven.plugins:maven-jar-plugin:3.3.0:jar,
-								org.apache.maven.plugins:maven-plugin-plugin:3.8.2:addPluginArtifactMetadata
+								org.apache.maven.plugins:maven-jar-plugin:3.5.0:jar
 							</package>
 							<install>
-								org.apache.maven.plugins:maven-install-plugin:3.1.1:install
+								org.apache.maven.plugins:maven-install-plugin:3.1.4:install
 							</install>
 							<deploy>
-								org.apache.maven.plugins:maven-deploy-plugin:3.1.1:deploy
+								org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy
 							</deploy>
 						</phases>
 					</lifecycle>

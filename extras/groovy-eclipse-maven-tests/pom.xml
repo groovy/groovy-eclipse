@@ -55,7 +55,7 @@
 					<dependency>
 						<groupId>org.codehaus.groovy</groupId>
 						<artifactId>groovy-eclipse-compiler</artifactId>
-						<version>3.9.2</version>
+						<version>3.9.3</version>
 					</dependency>
 					<dependency>
 						<groupId>org.codehaus.groovy</groupId>
