@@ -12,6 +12,9 @@
     4a) Run `package` to build the groovy-eclipse-batch jars and pom
      OR
     4b) Run `install` to build groovy-eclipse-batch artifacts and install them locally
+     OR
+    4c) Run `stage` to build, sign and stage groovy-eclipse-batch artifacts for a release
+        (see docs/Releasing-Maven-Artifacts.md)
 -->
 <project name="groovy-eclipse-batch" basedir="." default="package">
 
@@ -129,6 +132,19 @@
             <attach file="${build.dir}/${sources.jar}" type="jar" classifier="sources"/>
             <pom refid="the_pom"/>
         </artifact:install>
+    </target>
+
+
+    <target name="stage" depends="package" description="Sign artifacts and stage them for publishing (see docs/Releasing-Maven-Artifacts.md)">
+        <ant antfile="${basedir}/../release/build.xml" dir="${basedir}/../release" target="stage-files" inheritall="false">
+            <property name="stage.file" value="${build.dir}/${main.jar}"/>
+            <property name="stage.pom" value="${build.dir}/${maven.pom}"/>
+            <property name="stage.javadoc" value="${build.dir}/${javadoc.jar}"/>
+            <property name="stage.sources" value="${build.dir}/${sources.jar}"/>
+            <propertyset>
+                <propertyref name="mvn.executable"/>
+            </propertyset>
+        </ant>
     </target>
 
 

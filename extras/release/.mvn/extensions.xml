@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Njord stages and publishes release artifacts; see docs/Releasing-Maven-Artifacts.md -->
+<extensions>
+	<extension>
+		<groupId>eu.maveniverse.maven.njord</groupId>
+		<artifactId>extension3</artifactId>
+		<version>0.10.0</version>
+	</extension>
+</extensions>

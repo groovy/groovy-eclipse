@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Signs already-built Maven artifacts and stages them in a local Njord store, from which
+  they are published to Artifactory and Maven Central. See docs/Releasing-Maven-Artifacts.md.
+
+  Staging needs Maven 3.9 or later (Njord does not load on older versions); the artifacts
+  themselves can be built with any Maven version. Set mvn.executable to choose which one:
+    ant -Dmvn.executable=C:/tools/apache-maven-3.9.16/bin/mvn.cmd ...
+
+  Targets:
+    stage-compiler  stages groovy-eclipse-compiler from ../groovy-eclipse-compiler/target
+                    (run `mvn package` there first); requires -Dversion=X.Y.Z
+    stage-files     stages one artifact given file, pom, javadoc and sources;
+                    called by the `stage` target of ../groovy-eclipse-batch-builder/build.xml
+-->
+<project name="release" basedir="." default="stage-compiler">
+
+    <condition property="mvn.executable" value="mvn.cmd" else="mvn">
+        <os family="windows"/>
+    </condition>
+
+
+    <target name="stage-compiler" description="Sign and stage groovy-eclipse-compiler">
+        <fail unless="version" message="Specify the release version, for example: ant stage-compiler -Dversion=3.9.2"/>
+
+        <property name="compiler.dir" location="${basedir}/../groovy-eclipse-compiler"/>
+        <property name="compiler.base" value="${compiler.dir}/target/groovy-eclipse-compiler-${version}"/>
+
+        <antcall target="stage-files">
+            <param name="stage.file" value="${compiler.base}.jar"/>
+            <param name="stage.pom" value="${compiler.dir}/pom.xml"/>
+            <param name="stage.javadoc" value="${compiler.base}-javadoc.jar"/>
+            <param name="stage.sources" value="${compiler.base}-sources.jar"/>
+        </antcall>
+    </target>
+
+
+    <target name="stage-files" description="Sign and stage one artifact (stage.file, stage.pom, stage.javadoc, stage.sources)">
+        <fail message="Missing ${stage.file}">
+            <condition><not><available file="${stage.file}"/></not></condition>
+        </fail>
+        <fail message="Missing ${stage.pom}">
+            <condition><not><available file="${stage.pom}"/></not></condition>
+        </fail>
+        <fail message="Missing ${stage.javadoc}">
+            <condition><not><available file="${stage.javadoc}"/></not></condition>
+        </fail>
+        <fail message="Missing ${stage.sources}">
+            <condition><not><available file="${stage.sources}"/></not></condition>
+        </fail>
+
+        <echo message="Signing and staging ${stage.file}"/>
+
+        <!-- runs in ${basedir} so that .mvn/extensions.xml loads the Njord extension -->
+        <exec executable="${mvn.executable}" dir="${basedir}" failonerror="true">
+            <arg value="org.apache.maven.plugins:maven-gpg-plugin:3.2.8:sign-and-deploy-file"/>
+            <arg value="-Dfile=${stage.file}"/>
+            <arg value="-DpomFile=${stage.pom}"/>
+            <arg value="-Djavadoc=${stage.javadoc}"/>
+            <arg value="-Dsources=${stage.sources}"/>
+            <arg value="-DrepositoryId=njord"/>
+            <arg value="-Durl=njord:release"/>
+        </exec>
+    </target>
+
+</project>
