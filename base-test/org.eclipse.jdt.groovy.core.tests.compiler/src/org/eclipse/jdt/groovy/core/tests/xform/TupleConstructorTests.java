@@ -16,6 +16,7 @@
 package org.eclipse.jdt.groovy.core.tests.xform;
 
 import static org.eclipse.jdt.groovy.core.tests.GroovyBundle.isAtLeastGroovy;
+import static org.eclipse.jdt.groovy.core.tests.GroovyBundle.isParrotParser;
 import static org.junit.Assume.assumeTrue;
 
 import java.util.Map;
@@ -375,7 +376,7 @@ public final class TupleConstructorTests extends GroovyCompilerTestSuite {
 
     @Test
     public void testTupleConstructor14() {
-        assumeTrue(isAtLeastGroovy(51));
+        assumeTrue(isAtLeastGroovy(51) && isParrotParser()); // primitive type annotations
         //@formatter:off
         String[] sources = {
             "Main.groovy",

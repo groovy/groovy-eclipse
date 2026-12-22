@@ -315,12 +315,12 @@ fieldDeclaration
     :   variableDeclaration[1]
     ;
 
-variableDeclarators[boolean arrayType] // GRECLIPSE add: GROOVY-8561, GROOVY-11492
-    :   variableDeclarator[$arrayType] (COMMA NL* variableDeclarator[$arrayType])*
+variableDeclarators
+    :   variableDeclarator (COMMA NL* variableDeclarator)*
     ;
 
-variableDeclarator[boolean arrayType]
-    :   variableDeclaratorId (NL* ASSIGN NL* ({$arrayType}? arrayInitializer | variableInitializer))?
+variableDeclarator
+    :   variableDeclaratorId (NL* ASSIGN NL* variableInitializer)?
     ;
 
 variableDeclaratorId
@@ -583,11 +583,11 @@ localVariableDeclaration
  */
 variableDeclaration[int t]
     :   modifiers NL*
-        (   type? variableDeclarators[($type.ctx)!=null && !($type.ctx).dim0().isEmpty()]
+        (   type? variableDeclarators
         |   typeNamePairs NL* ASSIGN NL* variableInitializer
         )
     |
-        type variableDeclarators[!($type.ctx).dim0().isEmpty()]
+        type variableDeclarators
     ;
 
 typeNamePairs

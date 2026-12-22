@@ -43,6 +43,7 @@ import org.codehaus.groovy.control.io.InputStreamReaderSource;
 import org.codehaus.groovy.control.io.ReaderSource;
 import org.codehaus.groovy.control.messages.ExceptionMessage;
 import org.codehaus.groovy.control.messages.Message;
+import org.codehaus.groovy.control.messages.WarningMessage;
 import org.codehaus.groovy.syntax.RuntimeParserException;
 import org.codehaus.groovy.syntax.SyntaxException;
 import org.codehaus.groovy.tools.GroovyClass;
@@ -56,6 +57,8 @@ import groovyjarjarasm.asm.ClassWriter;
 import javax.tools.JavaFileObject;
 import java.io.File;
 import java.io.InputStream;
+import java.io.PrintStream;
+import java.io.PrintWriter;
 import java.net.URL;
 import java.security.CodeSource;
 import java.util.ArrayList;
@@ -739,6 +742,14 @@ public class CompilationUnit extends ProcessingUnit {
      * Compiles the compilation unit from sources.
      */
     public void compile(int throughPhase) throws CompilationFailedException {
+        try {
+            compilePhases(throughPhase);
+        } finally {
+            printNewWarnings();
+        }
+    }
+
+    private void compilePhases(int throughPhase) throws CompilationFailedException {
         // to support incremental compilation, always restart the compiler;
         // individual passes are responsible for not re-processing old code
         gotoPhase(Phases.INITIALIZATION);
@@ -783,6 +794,31 @@ public class CompilationUnit extends ProcessingUnit {
         getErrorCollector().failIfErrors();
     }
 
+    /** how many of the error collector's warnings {@link #printNewWarnings} has printed */
+    private int warningsPrinted;
+
+    /**
+     * Prints the warnings collected since the last call, to the stream the configuration names
+     * ({@link CompilerConfiguration#getWarningsOutput()}), in its error format; does nothing if it
+     * names none. A unit compiled a phase at a time prints each warning once.
+     */
+    private void printNewWarnings() {
+        String target = configuration.getWarningsOutput();
+        PrintStream stream = "stderr".equals(target) ? System.err : "stdout".equals(target) ? System.out : null;
+        if (stream == null) return;
+        List<WarningMessage> warnings = getErrorCollector().getWarnings();
+        if (warnings == null || warnings.size() <= warningsPrinted) return;
+        List<WarningMessage> fresh = new ArrayList<>(warnings.subList(warningsPrinted, warnings.size()));
+        warningsPrinted = warnings.size();
+        PrintWriter writer = new PrintWriter(stream);
+        Janitor janitor = new Janitor();
+        try {
+            configuration.getErrorFormat().write(writer, janitor, fresh, null, false);
+        } finally {
+            writer.flush();
+            janitor.cleanup();
+        }
+    }
     private void processPhaseOperations(final int phase) {
         for (PhaseOperation op : phaseOperations[phase]) {
             op.doPhaseOperation(this);
@@ -1078,7 +1114,7 @@ public class CompilationUnit extends ProcessingUnit {
         @Override
         default void doPhaseOperation(final CompilationUnit unit) throws CompilationFailedException {
             // GRECLIPSE edit -- prevent concurrent modification exceptions
-            for (String name : unit.sources.keySet().toArray(new String[unit.sources.size()])) {
+            for (String name : unit.sources.keySet().toArray(String[]::new)) {
                 SourceUnit source = unit.sources.get(name);
                 if (source.phase < unit.phase || (source.phase == unit.phase && !source.phaseComplete)) {
                     try {

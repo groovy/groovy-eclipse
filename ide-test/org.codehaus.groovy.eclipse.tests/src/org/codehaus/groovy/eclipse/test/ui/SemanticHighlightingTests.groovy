@@ -1538,7 +1538,7 @@ final class SemanticHighlightingTests extends GroovyEclipseTestSuite {
 
     @Test
     void testMultiAssign2() {
-        assumeTrue(isAtLeastGroovy(60))
+        assumeTrue(isParrotParser() && isAtLeastGroovy(60))
 
         String contents = 'def (def x, var y, val z) = [1,2,3]'
 
@@ -1555,7 +1555,7 @@ final class SemanticHighlightingTests extends GroovyEclipseTestSuite {
 
     @Test
     void testMultiAssign3() {
-        assumeTrue(isAtLeastGroovy(60))
+        assumeTrue(isParrotParser() && isAtLeastGroovy(60))
 
         String contents = 'def (from: var i, to: val j) = 1..3'
 

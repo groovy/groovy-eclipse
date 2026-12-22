@@ -402,12 +402,14 @@ final class TypeCompletionTests2 extends CompletionTestSuite {
     void testTypeCompletionInBrokenScript15() {
         assumeTrue(isRecoveryParser())
 
+        setJavaPreference(PreferenceConstants.ORGIMPORTS_IMPORTORDER, 'java;javax;;')
+
         String contents = '''\
             |package f
             |
             |import javax.swing.text.html.HTML
             |
-            |void nuthin() {
+            |void test() {
             |  if (! (this instanceof HTMLT/*_*/) {
             |    HTML
             |  }
@@ -420,7 +422,7 @@ final class TypeCompletionTests2 extends CompletionTestSuite {
             |
             |import org.w3c.dom.html.HTMLTableCaptionElement
             |
-            |void nuthin() {
+            |void test() {
             |  if (! (this instanceof HTMLTableCaptionElement/*_*/) {
             |    HTML
             |  }
@@ -488,6 +490,7 @@ final class TypeCompletionTests2 extends CompletionTestSuite {
             |  }
             |}
             |'''.stripMargin()
+
         checkProposal(contents, expected, '@TypeCh', 'TypeChecked - groovy.transform')
     }
 }

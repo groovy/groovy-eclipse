@@ -1220,6 +1220,8 @@ public class StaticTypeCheckingVisitor extends ClassCodeVisitorSupport {
                 rType = rightExpression.getType();
                 /* GRECLIPSE edit
                 if (lType instanceof WideningCategories.LowestUpperBoundClassNode) lType = lType.getUnresolvedSuperClass();
+                ClassNode[] catchTypes = getMultiCatchTypes(leftExpression);
+                if (catchTypes != null) lType = new UnionTypeClassNode(catchTypes); // GROOVY-12906
                 if (lType instanceof UnionTypeClassNode union) {
                     boolean compatible = rType.isInterface();
                     for (int i = 0; !compatible && i < union.getDelegates().length; i += 1) {
@@ -1240,6 +1242,8 @@ public class StaticTypeCheckingVisitor extends ClassCodeVisitorSupport {
                         if (leftType instanceof WideningCategories.LowestUpperBoundClassNode) leftType = leftType.getUnresolvedSuperClass();
                         return leftType.isInterface() || leftType.isDerivedFrom(instanceofClass) || instanceofClass.isDerivedFrom(leftType);
                     };
+                    ClassNode[] catchTypes = getMultiCatchTypes(leftExpression);
+                    if (catchTypes != null) lType = new UnionTypeClassNode(catchTypes); // GROOVY-12906
                     if (!(lType instanceof UnionTypeClassNode union ? Arrays.stream(union.getDelegates()).anyMatch(compatible) : compatible.test(lType))) {
                         addStaticTypeError("Incompatible instanceof types: " + prettyPrintTypeName(lType) + " and " + prettyPrintTypeName(rType), expression);
                     }
@@ -4067,16 +4071,19 @@ out:    if ((samParameterTypes.length == 1 && isOrImplements(samParameterTypes[0
         if (shouldSkipMethodNode(node)) {
             return;
         }
-        if (!extension.beforeVisitMethod(node)) {
-            ErrorCollector collector = node.getNodeMetaData(ERROR_COLLECTOR);
-            if (collector != null) {
-                typeCheckingContext.getErrorCollector().addCollectorContents(collector);
-            } else {
-                startMethodInference(node, typeCheckingContext.getErrorCollector());
+        // GROOVY-12901: the extensions of the method receive its before and after events, too
+        doWithTypeCheckingExtensions(node, method -> {
+            if (!extension.beforeVisitMethod(method)) {
+                ErrorCollector collector = method.getNodeMetaData(ERROR_COLLECTOR);
+                if (collector != null) {
+                    typeCheckingContext.getErrorCollector().addCollectorContents(collector);
+                } else {
+                    startMethodInference(method, typeCheckingContext.getErrorCollector());
+                }
+                method.removeNodeMetaData(ERROR_COLLECTOR);
             }
-            node.removeNodeMetaData(ERROR_COLLECTOR);
-        }
-        extension.afterVisitMethod(node);
+            extension.afterVisitMethod(method);
+        });
     }
 
     /**
@@ -6371,9 +6378,36 @@ trying: for (ClassNode[] signature : signatures) {
             return;
         }
 
-        if (!expression.isCoerce() && !checkCast(target, source)) {
+        if (!expression.isCoerce() && !checkCast(target, source) && !checkMultiCatchCast(target, source)) {
             addStaticTypeError("Inconvertible types: cannot cast " + prettyPrintType(getType(source)) + " to " + prettyPrintType(target), expression);
         }
+    }
+
+    /**
+     * A multi-catch parameter may be cast to any type it may be cast to as one of the types of
+     * the multi-catch, as in javac.
+     */
+    private boolean checkMultiCatchCast(final ClassNode target, final Expression source) {
+        ClassNode[] catchTypes = getMultiCatchTypes(source);
+        if (catchTypes != null) { // GROOVY-12906
+            for (ClassNode catchType : catchTypes) {
+                if (checkCast(target, varX("_", catchType))) return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Returns the types of the multi-catch whose parameter {@code expression} names, or
+     * {@code null} if it names no such parameter. The parser unpacks a multi-catch into one
+     * catch clause per type, so the parameter of each clause has the type of that clause alone;
+     * it records all the types for this.
+     */
+    private static ClassNode[] getMultiCatchTypes(final Expression expression) {
+        if (expression instanceof VariableExpression ve && ve.getAccessedVariable() instanceof Parameter p) {
+            return p.getNodeMetaData(CatchStatement.class);
+        }
+        return null;
     }
 
     /**

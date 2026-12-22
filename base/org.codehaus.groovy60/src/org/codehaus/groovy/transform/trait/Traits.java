@@ -306,7 +306,18 @@ public abstract class Traits {
                     staticFieldHelperClassNode = icn;
                 }
             }
-        } else { // pre-compiled trait
+        /* GRECLIPSE edit
+        } else if (trait.redirect() instanceof DecompiledClassNode decompiled) { // GROOVY-10932: pre-compiled trait read from bytecode
+            helperClassNode = decompiled.resolveClassNullable(Traits.helperClassName(trait));
+            if (helperClassNode == null) {
+                throw new GroovyBugError("Couldn't find trait helper classes on compile classpath!");
+            }
+            fieldHelperClassNode = decompiled.resolveClassNullable(Traits.fieldHelperClassName(trait));
+            if (fieldHelperClassNode != null) {
+                staticFieldHelperClassNode = decompiled.resolveClassNullable(Traits.staticFieldHelperClassName(trait));
+            }
+        */
+        } else { // pre-compiled trait loaded as a class
             try {
                 ClassLoader classLoader = trait.getTypeClass().getClassLoader();
                 helperClassNode = ClassHelper.make(classLoader.loadClass(Traits.helperClassName(trait)));

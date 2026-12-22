@@ -1159,37 +1159,43 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
     }
 
     /**
-     * Multi-catch(1..*) clause will be unpacked to several normal catch clauses, so the return type is List
+     * Multi-catch(1..*) clause will be unpacked to several normal catch clauses, so the return type is List.
+     * The parameter of each clause unpacked from a multi-catch carries all the types of the multi-catch,
+     * as node metadata under the key {@code CatchStatement.class}, so the type checker can treat it as
+     * the union of those types, as javac does.
      *
      * @param ctx the parse tree
      * @return a list of CatchStatement instances
      */
     @Override
     public List<CatchStatement> visitCatchClause(final CatchClauseContext ctx) {
+        List<ClassNode> catchTypes = this.visitCatchType(ctx.catchType());
         /* GRECLIPSE edit
-        return this.visitCatchType(ctx.catchType()).stream()
-                .map(e -> configureAST(
-                        new CatchStatement(
-                                new Parameter(e, this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName()),
-                                this.visitBlock(ctx.block())),
-                        ctx))
+        return catchTypes.stream()
+                .map(e -> {
+                    Parameter parameter = new Parameter(e, this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName());
+                    if (catchTypes.size() > 1) { // GROOVY-12906
+                        parameter.putNodeMetaData(CatchStatement.class, catchTypes.toArray(ClassNode.EMPTY_ARRAY));
+                    }
+                    return configureAST(new CatchStatement(parameter, this.visitBlock(ctx.block())), ctx);
+                })
                 .collect(Collectors.toList());
         */
-        List<ClassNode> catchTypes = this.visitCatchType(ctx.catchType());
         if (catchTypes.size() > 1) {
             return catchTypes.stream().map(e -> {
-                Parameter catchParameter = configureAST(new Parameter(e, this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName()), ctx.variableDeclaratorId());
+                var catchParameter = configureAST(new Parameter(e, this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName()), ctx.variableDeclaratorId());
+                catchParameter.putNodeMetaData(CatchStatement.class, catchTypes.toArray(ClassNode[]::new));
                 setNameRange(catchParameter, catchParameter);
-                CatchStatement catchStatement = new CatchStatement(catchParameter, this.visitBlock(ctx.block()));
+                var catchStatement = new CatchStatement(catchParameter, this.visitBlock(ctx.block()));
                 catchStatement.putNodeMetaData("catch.types", catchTypes);
                 return catchStatement;
-            }).collect(Collectors.toList());
+            }).toList();
         } else {
-            Parameter catchParameter = new Parameter(catchTypes.get(0), this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName());
+            var catchParameter = new Parameter(catchTypes.get(0), this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName());
             ASTNode nameNode = configureAST(new ConstantExpression(catchParameter.getName()), ctx.variableDeclaratorId());
             configureAST(catchParameter, ctx.variableModifiersOpt(), nameNode);
             setNameRange(catchParameter, nameNode);
-            CatchStatement catchStatement = new CatchStatement(catchParameter, this.visitBlock(ctx.block()));
+            var catchStatement = new CatchStatement(catchParameter, this.visitBlock(ctx.block()));
             return Collections.singletonList(configureAST(catchStatement, ctx));
         }
         // GRECLIPSE end
@@ -3359,11 +3365,11 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
         }
         // GRECLIPSE add
         Expression init;
-        if (ctx.arrayInitializer() != null) {
+        /*if (ctx.arrayInitializer() != null) {
             ClassNode elementType = variableType.getComponentType();
             ctx.arrayInitializer().putNodeMetaData("elementType", elementType);
             init = configureAST(new ArrayExpression(elementType, this.visitArrayInitializer(ctx.arrayInitializer())), ctx.arrayInitializer());
-        } else {
+        } else*/ {
             init = this.visitVariableInitializer(ctx.variableInitializer());
         }
         // GRECLIPSE end

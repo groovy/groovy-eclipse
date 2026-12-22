@@ -92,6 +92,7 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
     @Test // https://issues.apache.org/jira/browse/GROOVY-8561
     public void testArrayBasic4() {
         assumeTrue(isParrotParser() && isAtLeastGroovy(60));
+        if(groovy.test.GroovyAssert.notYetImplemented(this)) return;
 
         //@formatter:off
         String[] sources = {
@@ -175,6 +176,7 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
     @Test // https://issues.apache.org/jira/browse/GROOVY-8561
     public void testArrayMulti5() {
         assumeTrue(isParrotParser() && isAtLeastGroovy(60));
+        if(groovy.test.GroovyAssert.notYetImplemented(this)) return;
 
         //@formatter:off
         String[] sources = {
@@ -852,6 +854,11 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
         runConformTest(sources);
     }
 
+    private static
+     boolean mergeFieldAndProperty() {
+        return isParrotParser() && isAtLeastGroovy(40);
+    }
+
     @Test
     public void testSplitProperty1() {
         for (String vis : new String[] {"public", "private", "protected"}) {
@@ -875,7 +882,7 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
                 "  " + vis + " String foo;\n" +
                 "  public @groovy.transform.Generated C() {\n" +
                 "  }\n" +
-                (!isAtLeastGroovy(40) ? ""
+                (!mergeFieldAndProperty() ? ""
                 :
                 "  public @groovy.transform.CompileStatic String getFoo() {\n" +
                 "  }\n" +
@@ -909,7 +916,7 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
             "  private String foo;\n" +
             "  public @groovy.transform.Generated C() {\n" +
             "  }\n" +
-            (!isAtLeastGroovy(40) ? ""
+            (!mergeFieldAndProperty() ? ""
             :
             "  public final @groovy.transform.CompileStatic String getFoo() {\n" +
             "  }\n"
@@ -920,8 +927,6 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
 
     @Test
     public void testSplitProperty3() {
-        assumeTrue(isAtLeastGroovy(40));
-
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -942,10 +947,13 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
             "  private String foo;\n" +
             "  public @groovy.transform.Generated C() {\n" +
             "  }\n" +
+            (!mergeFieldAndProperty() ? ""
+            :
             "  public @groovy.transform.Synchronized @groovy.transform.CompileStatic String getFoo() {\n" +
             "  }\n" +
             "  public @groovy.transform.Synchronized @groovy.transform.CompileStatic void setFoo(String value) {\n" +
-            "  }\n" +
+            "  }\n"
+            ) +
             "}\n"
         );
     }
@@ -965,7 +973,7 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
         };
         //@formatter:on
 
-        runConformTest(sources, isAtLeastGroovy(40) ? "xxx" : "nullnullnull");
+        runConformTest(sources, mergeFieldAndProperty() ? "xxx" : "nullnullnull");
     }
 
     @Test
@@ -1001,7 +1009,7 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
         };
         //@formatter:on
 
-        runConformTest(sources, isAtLeastGroovy(40) ? "xxx" : "nullnullnull");
+        runConformTest(sources, mergeFieldAndProperty() ? "xxx" : "nullnullnull");
     }
 
     @Test
@@ -1019,7 +1027,7 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
         };
         //@formatter:on
 
-        if (!isAtLeastGroovy(40)) {
+        if (!mergeFieldAndProperty()) {
             runConformTest(sources, "yyy");
         } else {
             runNegativeTest(sources,
