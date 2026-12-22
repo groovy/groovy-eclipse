@@ -130,8 +130,11 @@ public class ClassNode extends AnnotatedNode {
         // GRECLIPSE end
 
         List<MethodNode> get(Object key) {
-            return Optional.ofNullable(map)
-                .map(m -> m.get(key)).orElseGet(Collections::emptyList);
+            if (map != null) {
+                List<MethodNode> result = map.get(key);
+                if (result != null) return result;
+            }
+            return Collections.EMPTY_LIST;
         }
 
         void put(Object key, MethodNode value) {

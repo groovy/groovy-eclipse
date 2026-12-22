@@ -860,6 +860,11 @@ public class CompilationUnit extends ProcessingUnit {
 
     protected ClassVisitor createClassVisitor() {
         return new ClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES) {
+            {
+                // ASM 9.11 bounds the memory and operations spent computing stack map frames per method;
+                // its defaults suit javac output but large Groovy methods routinely exceed them (GROOVY-12465)
+                setComputeLimits(Integer.MAX_VALUE, Long.MAX_VALUE);
+            }
             private ClassNode getClassNode(String name) {
                 // try classes under compilation
                 CompileUnit cu = getAST();
@@ -932,7 +937,7 @@ public class CompilationUnit extends ProcessingUnit {
         @Override
         default void doPhaseOperation(final CompilationUnit unit) throws CompilationFailedException {
             // GRECLIPSE edit -- prevent concurrent modification exceptions
-            for (String name : unit.sources.keySet().toArray(new String[unit.sources.size()])) {
+            for (String name : unit.sources.keySet().toArray(String[]::new)) {
                 SourceUnit source = unit.sources.get(name);
                 if (source.phase < unit.phase || (source.phase == unit.phase && !source.phaseComplete)) {
                     try {
