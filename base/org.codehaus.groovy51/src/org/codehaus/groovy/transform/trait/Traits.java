@@ -134,11 +134,12 @@ public abstract class Traits {
         var innerClasses = trait.redirect().getInnerClasses();
         /* GRECLIPSE edit -- GROOVY-11743, et al.
         if (innerClasses != null && innerClasses.hasNext() ) {
+            // trait declared in same unit
+            do {
         */
         if (trait.isPrimaryClassNode() || !trait.hasClass()) {
-        // GRECLIPSE end
-            // trait declared in same unit
             while (innerClasses.hasNext()) {
+        // GRECLIPSE end
                 ClassNode icn = innerClasses.next();
                 if (icn.getName().endsWith(Traits.TRAIT_HELPER)) {
                     helperClassNode = icn;
@@ -147,9 +148,24 @@ public abstract class Traits {
                 } else if (icn.getName().endsWith(Traits.STATIC_FIELD_HELPER)) {
                     staticFieldHelperClassNode = icn;
                 }
+        /* GRECLIPSE edit
+            } while (innerClasses.hasNext());
+        } else if (trait.redirect() instanceof DecompiledClassNode) { // GROOVY-10932: precompiled trait read from bytecode
+            DecompiledClassNode decompiled = (DecompiledClassNode) trait.redirect();
+            helperClassNode = decompiled.resolveClassNullable(Traits.helperClassName(trait));
+            if (helperClassNode == null) {
+                throw new GroovyBugError("Couldn't find trait helper classes on compile classpath!");
+            }
+            fieldHelperClassNode = decompiled.resolveClassNullable(Traits.fieldHelperClassName(trait));
+            if (fieldHelperClassNode != null) {
+                staticFieldHelperClassNode = decompiled.resolveClassNullable(Traits.staticFieldHelperClassName(trait));
+            }
+        } else if (!trait.isPrimaryClassNode()) { // GROOVY-11743
+        */
             }
         } else {
-            // precompiled trait
+        // GRECLIPSE end
+            // precompiled trait loaded as a class
             try {
                 String helperClassName = Traits.helperClassName(trait);
                 ClassLoader classLoader = trait.getTypeClass().getClassLoader();

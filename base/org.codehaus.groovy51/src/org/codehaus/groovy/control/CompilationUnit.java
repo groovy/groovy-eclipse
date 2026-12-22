@@ -910,7 +910,7 @@ public class CompilationUnit extends ProcessingUnit {
         @Override
         default void doPhaseOperation(final CompilationUnit unit) throws CompilationFailedException {
             // GRECLIPSE edit -- prevent concurrent modification exceptions
-            for (String name : unit.sources.keySet().toArray(new String[unit.sources.size()])) {
+            for (String name : unit.sources.keySet().toArray(String[]::new)) {
                 SourceUnit source = unit.sources.get(name);
                 if (source.phase < unit.phase || (source.phase == unit.phase && !source.phaseComplete)) {
                     try {
