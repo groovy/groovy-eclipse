@@ -1428,7 +1428,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
         };
         //@formatter:on
 
-        if (!isAtLeastGroovy(50)) {
+        if (!isAtLeastGroovy(50) || isAtLeastGroovy(70)) {
             runConformTest(sources, "key");
         } else {
             runNegativeTest(sources,
@@ -2732,7 +2732,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
         };
         //@formatter:on
 
-        if (!isAtLeastGroovy(50)) {
+        if (!isAtLeastGroovy(50) || isAtLeastGroovy(70)) {
             runConformTest(sources, "1");
         } else {
             runNegativeTest(sources,
@@ -8182,7 +8182,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
         };
         //@formatter:on
 
-        if (isAtLeastGroovy(40)) {
+        if ((isAtLeastGroovy(40) && !isAtLeastGroovy(50)) || isAtLeastGroovy(70)) {
             runConformTest(sources, "Number");
         } else {
             runNegativeTest(sources,
@@ -8234,7 +8234,8 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
             "1. ERROR in Main.groovy (at line 4)\n" +
             "\tjava.util.function.Function<?,String> f = this::foo\n" +
             "\t                                          ^^^^^^^^^\n" +
-            "Groovy:Invalid return type: void is not convertible to java.lang.String\n" +
+            "Groovy:" + (isAtLeastGroovy(70) ? "[Static type checking] - " : "") +
+            "Invalid return type: void is not convertible to java.lang.String\n" +
             "----------\n");
     }
 

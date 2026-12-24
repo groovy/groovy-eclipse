@@ -157,7 +157,7 @@
     </target>
 
 
-    <target name="-init" depends="-fail-if-no-version-specified,-init30,-init40,-init50,-init51,-init60">
+    <target name="-init" depends="-fail-if-no-version-specified,-init30,-init40,-init50,-init51,-init60,-init70">
         <fileset dir="${eclipse.install.plugins}" id="orig.plugin.jars">
             <include name="org.eclipse.core.contenttype_*.jar"/>
             <include name="org.eclipse.core.filesystem_*.jar"/>
@@ -243,6 +243,13 @@
     </target>
 
 
+    <target name="-init70" if="do-70-build">
+        <echo message="Building Groovy 7.0.x"/>
+        <property name="version" value="${version7.0}"/>
+        <property name="groovy.folder" value="org.codehaus.groovy70"/>
+    </target>
+
+
     <target name="-check-build-version">
         <property file="build.properties"/>
         <condition property="no-version-specified">
@@ -253,6 +260,7 @@
                 <isset property="do-50-build"/>
                 <isset property="do-51-build"/>
                 <isset property="do-60-build"/>
+                <isset property="do-70-build"/>
             </or>
             </not>
         </condition>

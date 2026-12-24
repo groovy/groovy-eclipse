@@ -1627,7 +1627,7 @@ public final class TypeCheckedTests extends GroovyCompilerTestSuite {
         };
         //@formatter:on
 
-        if (!isAtLeastGroovy(50)) {
+        if (!isAtLeastGroovy(50) || isAtLeastGroovy(70)) {
             runConformTest(sources);
         } else {
             runNegativeTest(sources,
@@ -4470,11 +4470,12 @@ public final class TypeCheckedTests extends GroovyCompilerTestSuite {
             "Groovy:[Static type checking] - Incompatible generic argument types." +
             " Cannot assign java.util.ArrayList<" + type + "> to: java.util.List<java.lang.String>\n" +
             "----------\n" +
+            (isAtLeastGroovy(70) ? "" :
             "2. ERROR in Main.groovy (at line 4)\n" +
             "\tDeque<String> deque = ['x','y']\n" +
             "\t^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n" +
             "Groovy:[Static type checking] - Cannot assign value of type java.util." + (isAtLeastGroovy(50) ? "Array" : "") + "List<java.lang.String> to variable of type java.util.Deque<java.lang.String>\n" +
-            "----------\n");
+            "----------\n"));
     }
 
     @Test

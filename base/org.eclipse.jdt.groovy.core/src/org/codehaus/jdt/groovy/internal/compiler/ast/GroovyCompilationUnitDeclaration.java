@@ -3194,6 +3194,7 @@ public class GroovyCompilationUnitDeclaration extends CompilationUnitDeclaration
                                     }
                                     p.setType(pt);
                                 }
+                                ctor.setDeclaringClass(redirect());
                                 generated.add(ctor);
                             }
                         };

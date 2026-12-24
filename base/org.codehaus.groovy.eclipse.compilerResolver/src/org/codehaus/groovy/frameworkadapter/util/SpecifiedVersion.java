@@ -36,6 +36,7 @@ public enum SpecifiedVersion {
     _50(5, 0, "50"),
     _51(5, 1, "51"),
     _60(6, 0, "60"),
+    _70(7, 0, "70"),
     DONT_CARE(0, 0, "-1"),
     UNSPECIFIED(0, 0, "0");
 
@@ -140,6 +141,12 @@ public enum SpecifiedVersion {
                         case 0:
                             return _60;
                         }
+                        break;
+                    case 7:
+                        switch (minor) {
+                        case 0:
+                            return _70;
+                        }
                     }
                 } catch (NumberFormatException ignore) {
                 }
@@ -215,10 +222,14 @@ public enum SpecifiedVersion {
         case "60":
         case "6.0":
             return _60;
+
+        case "70":
+        case "7.0":
+            return _70;
         }
 
         System.out.println("Invalid Groovy compiler level: " + compilerLevel + "\nMust be one of " +
-            "16, 1.6, 17, 1.7, 18, 1.8, 19, 1.9, 20, 2.0, 21, 2.1, 22, 2.2, 23, 2.3, 24, 2.4, 25, 2.5, 26, 2.6, 30, 3.0, 40, 4.0, 50, 5.0, 51, 5.1, 60 or 6.0");
+            "16, 1.6, 17, 1.7, 18, 1.8, 19, 1.9, 20, 2.0, 21, 2.1, 22, 2.2, 23, 2.3, 24, 2.4, 25, 2.5, 26, 2.6, 30, 3.0, 40, 4.0, 50, 5.0, 51, 5.1, 60, 6.0, 70 or 7.0");
 
         return UNSPECIFIED;
     }
@@ -276,6 +287,11 @@ public enum SpecifiedVersion {
         case 6:
             if (ver.getMinor() == 0) {
                 return _60;
+            }
+            break;
+        case 7:
+            if (ver.getMinor() == 0) {
+                return _70;
             }
         }
         return UNSPECIFIED;

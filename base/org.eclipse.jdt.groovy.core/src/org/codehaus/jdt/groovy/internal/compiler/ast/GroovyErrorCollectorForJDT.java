@@ -1,5 +1,5 @@
 /*
- * Copyright 2009-2023 the original author or authors.
+ * Copyright 2009-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -41,7 +41,7 @@ public class GroovyErrorCollectorForJDT extends ErrorCollector {
     }
 
     @Override
-    public void addErrorAndContinue(final Message message) {
+    public synchronized void addErrorAndContinue(final Message message) {
         try {
             if (GroovyLogManager.manager.hasLoggers()) {
                 String error;
@@ -61,7 +61,7 @@ public class GroovyErrorCollectorForJDT extends ErrorCollector {
     }
 
     @Override
-    public void addWarning(final WarningMessage message) {
+    public synchronized void addWarning(final WarningMessage message) {
         try {
             if (GroovyLogManager.manager.hasLoggers()) {
                 StringWriter writer = new StringWriter();
@@ -85,5 +85,10 @@ public class GroovyErrorCollectorForJDT extends ErrorCollector {
         if (transformActive) {
             super.failIfErrors();
         }
+    }
+
+    @Override
+    public boolean hasErrors() {
+        return (errors != null);
     }
 }

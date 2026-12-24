@@ -210,6 +210,7 @@ public class GroovyLanguageSupport implements LanguageSupport {
             SourceUnit sourceUnit = new SourceUnit(unitName, unitSource, compilerConfig, null, new GroovyErrorCollectorForJDT(compilerConfig));
 
             org.codehaus.groovy.control.CompilationUnit gcu = new org.codehaus.groovy.control.CompilationUnit(compilerConfig, null, classLoaders[0], classLoaders[1], false, null);
+            ReflectionUtils.setPrivateField(org.codehaus.groovy.control.ProcessingUnit.class, "errorCollector", gcu, sourceUnit.getErrorCollector());
             JDTResolver resolver = new JDTResolver(gcu);
             gcu.setResolveVisitor(resolver);
             gcu.addSource(sourceUnit);

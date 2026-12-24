@@ -45,6 +45,7 @@
 		<module>base/org.codehaus.groovy50</module>
 		<module>base/org.codehaus.groovy51</module>
 		<module>base/org.codehaus.groovy60</module>
+		<module>base/org.codehaus.groovy70</module>
 
 		<module>base/org.codehaus.groovy.eclipse.compilerResolver</module>
 		<module>base/org.codehaus.groovy.eclipse.frameworkAdapter</module>
@@ -66,6 +67,7 @@
 		<module>ide/Feature-org.codehaus.groovy50.feature</module>
 		<module>ide/Feature-org.codehaus.groovy51.feature</module>
 		<module>ide/Feature-org.codehaus.groovy60.feature</module>
+		<module>ide/Feature-org.codehaus.groovy70.feature</module>
 		<module>ide/Feature-org.codehaus.groovy.compilerless.feature</module>
 		<module>ide/Feature-org.codehaus.groovy.eclipse.feature</module>
 		<module>ide/Feature-org.codehaus.groovy.headless.feature</module>
