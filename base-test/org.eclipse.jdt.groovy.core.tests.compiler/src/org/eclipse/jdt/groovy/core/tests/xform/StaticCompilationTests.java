@@ -912,6 +912,31 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
+    public void testCompileStatic1726() {
+        //@formatter:off
+        String[] sources = {
+            "Main.groovy",
+            "@groovy.transform.CompileStatic\n" +
+            "class C {\n" +
+            "  static double sum(int n) {\n" +
+            "    double[] array = new double[n]\n" +
+            "    for (int i = 0; i < n; i += 1) array[i] = i\n" +
+            "    double total = 0\n" +
+            "    for (int i = 0; i < n; i += 1) {\n" +
+            "      double x = array[i]\n" +
+            "      total += x\n" +
+            "    }\n" +
+            "    return total\n" +
+            "  }\n" +
+            "}\n" +
+            "print C.sum(4)\n",
+        };
+        //@formatter:on
+
+        runConformTest(sources, "6.0");
+    }
+
+    @Test
     public void testCompileStatic5491() {
         for (String mode : new String[] {"", "public", "protected", "@groovy.transform.PackageScope"}) {
             //@formatter:off
