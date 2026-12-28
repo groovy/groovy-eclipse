@@ -3229,6 +3229,7 @@ public class AntlrParserPlugin extends ASTHelper implements ParserPlugin, Groovy
         /* GRECLIPSE edit
         AST constructorCallNode = node;
         ClassNode type = makeTypeWithArguments(constructorCallNode);
+
         if (isType(CTOR_CALL, node) || isType(LITERAL_new, node)) {
             node = node.getFirstChild();
         }
@@ -3239,10 +3240,6 @@ public class AntlrParserPlugin extends ASTHelper implements ParserPlugin, Groovy
             // not quite ideal -- a null node is a sign of "new" call without the type being specified
             // (it is a syntax error); setting up with Object here prevents multiple downstream issues
             return new ConstructorCallExpression(type, new ArgumentListExpression());
-        } else if (isPrimitiveTypeLiteral(node)) {
-            ClassNode proxy = ClassHelper.makeWithoutCaching(type.getName());
-            proxy.setRedirect(type); type = proxy;
-            configureAST(type,node);
         }
         // GRECLIPSE end
         AST elist = node.getNextSibling();
@@ -3263,8 +3260,10 @@ public class AntlrParserPlugin extends ASTHelper implements ParserPlugin, Groovy
             ArrayExpression arrayExpression = new ArrayExpression(type, null, size);
             configureAST(arrayExpression, constructorCallNode);
             // GRECLIPSE add
-            arrayExpression.setNameStart(type.getStart());
-            arrayExpression.setNameEnd(type.getEnd() - 1);
+            var name = new ConstantExpression(type.getName());
+            configureAST(name, node);
+            arrayExpression.setNameStart(name.getStart());
+            arrayExpression.setNameEnd(name.getEnd() - 1);
             // GRECLIPSE end
             return arrayExpression;
         }
@@ -3979,9 +3978,9 @@ public class AntlrParserPlugin extends ASTHelper implements ParserPlugin, Groovy
     protected static ClassNode makeClassNode(String name) {
         ClassNode node = ClassHelper.make(name);
         if (node instanceof ImmutableClassNode && !ClassHelper.isPrimitiveType(node)) {
-            ClassNode wrapper = ClassHelper.makeWithoutCaching(name);
-            wrapper.setRedirect(node);
-            node = wrapper;
+            ClassNode proxy = ClassHelper.makeWithoutCaching(name);
+            proxy.setRedirect(node);
+            node = proxy;
         }
         return node;
     }

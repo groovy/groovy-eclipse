@@ -3260,13 +3260,7 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
 
         if (asBoolean(ctx.dim())) { // create array
             ArrayExpression arrayExpression;
-            // GRECLIPSE add
-            if (ClassHelper.isPrimitiveType(classNode)) {
-                ClassNode proxy = ClassHelper.makeWithoutCaching(classNode.getName());
-                proxy.setRedirect(classNode); classNode = proxy;
-                configureAST(classNode, ctx.createdName());
-            }
-            // GRECLIPSE end
+
             List<Tuple3<Expression, List<AnnotationNode>, TerminalNode>> dimList =
                     ctx.dim().stream()
                             .map(this::visitDim)
@@ -3344,12 +3338,13 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
             /* GRECLIPSE edit
             return configureAST(arrayExpression, ctx);
             */
-            arrayExpression.setNameStart(classNode.getStart());
-            arrayExpression.setNameEnd(classNode.getEnd() - 1);
             classNode = arrayExpression.getType(); // set position for all array types
             for (int i = dimList.size() - 1; i >= 0; i -= 1, classNode = classNode.getComponentType()) {
                 configureAST(classNode, ctx, configureAST(new ConstantExpression(null), ctx.dim(i)));
             }
+            ASTNode theName = configureAST(new ConstantExpression(classNode.getName()), ClassHelper.isPrimitiveType(classNode) ? ctx.createdName().primitiveType() : ctx.createdName().qualifiedClassName());
+            arrayExpression.setNameStart(theName.getStart());
+            arrayExpression.setNameEnd(theName.getEnd() - 1);
             return arrayExpression;
             // GRECLIPSE end
         }
@@ -3418,9 +3413,12 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
             classNode = configureAST(classNode, ctx);
             */
         } else if (asBoolean(ctx.primitiveType())) {
+            /* GRECLIPSE edit
             classNode = configureAST(
                     this.visitPrimitiveType(ctx.primitiveType()),
                     ctx);
+            */
+            classNode = this.visitPrimitiveType(ctx.primitiveType());
         }
 
         if (!asBoolean(classNode)) {

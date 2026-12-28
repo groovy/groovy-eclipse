@@ -927,6 +927,8 @@ public final class GroovySimpleTests extends GroovyCompilerTestSuite {
 
     @Test
     public void testSplitProperty3() {
+        assumeTrue(isAtLeastGroovy(40)); // @Synchronized on field or property
+
         //@formatter:off
         String[] sources = {
             "Main.groovy",

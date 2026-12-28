@@ -141,9 +141,8 @@ final class FindOccurrencesTests extends GroovyEclipseTestSuite {
             |""".stripMargin()
         //@formatter:on
 
-        int last = contents.lastIndexOf('int')
-        if (!isParrotParser()) {
-            doTest(contents, last, 3, last, 3)
+        if (!isParrotParser() || !isAtLeastGroovy(40)) {
+            doTest(contents, contents.indexOf('int'), 3)
         } else {
             int int1 = contents.indexOf('int')
             int int2 = contents.indexOf('int', int1 + 1)
@@ -151,11 +150,7 @@ final class FindOccurrencesTests extends GroovyEclipseTestSuite {
             int int4 = contents.indexOf('int', int3 + 1)
             int int5 = contents.indexOf('int', int4 + 1)
             int int6 = contents.indexOf('int', int5 + 1)
-            if (!isAtLeastGroovy(40)) {
-                doTest(contents, last, 3, int5, 3, int6, 3)
-            } else {
-                doTest(contents, last, 3, int1, 3, int2, 3, int3, 3, int4, 3, int5, 3, int6, 3)
-            }
+            doTest(contents, int1, 3, int1, 3, int2, 3, int3, 3, int4, 3, int5, 3, int6, 3)
         }
     }
 

@@ -148,7 +148,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic4a() {
+    public void testCompileStatic5() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -170,7 +170,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic5() {
+    public void testCompileStatic6() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -185,7 +185,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic6() {
+    public void testCompileStatic7() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -200,7 +200,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic7() {
+    public void testCompileStatic8() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -215,7 +215,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic7a() {
+    public void testCompileStatic9() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -230,7 +230,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test // verify generics are correct for the 'Closure<?>' as CompileStatic will attempt an exact match
-    public void testCompileStatic8() {
+    public void testCompileStatic10() {
         //@formatter:off
         String[] sources = {
             "A.groovy",
@@ -254,7 +254,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic9() {
+    public void testCompileStatic11() {
         //@formatter:off
         String[] sources = {
             "FlowTyping.groovy",
@@ -273,7 +273,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic10() {
+    public void testCompileStatic12() {
         //@formatter:off
         String[] sources = {
             "BridgeMethod.groovy",
@@ -290,7 +290,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic11() {
+    public void testCompileStatic13() {
         //@formatter:off
         String[] sources = {
             "q/Foo.groovy",
@@ -320,7 +320,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic12() {
+    public void testCompileStatic14() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -341,7 +341,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic13() {
+    public void testCompileStatic15() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -360,7 +360,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic14() {
+    public void testCompileStatic16() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -379,7 +379,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic15() {
+    public void testCompileStatic17() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -399,7 +399,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic16() {
+    public void testCompileStatic18() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -422,7 +422,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic17() {
+    public void testCompileStatic19() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -470,7 +470,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic18() {
+    public void testCompileStatic20() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -497,7 +497,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
      * Test case for {@link org.codehaus.groovy.transform.stc.StaticTypeCheckingVisitor#performSecondPass() performSecondPass()}.
      */
     @Test
-    public void testCompileStatic19() {
+    public void testCompileStatic21() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -526,7 +526,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic20() {
+    public void testCompileStatic22() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -568,7 +568,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic21() {
+    public void testCompileStatic23() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -608,7 +608,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic22() {
+    public void testCompileStatic24() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -626,7 +626,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test // StaticTypeCheckingSupport#typeCheckMethodsWithGenerics checks receiver derivation
-    public void testCompileStatic23() {
+    public void testCompileStatic25() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -653,7 +653,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test // https://github.com/groovy/groovy-eclipse/issues/1191
-    public void testCompileStatic24() {
+    public void testCompileStatic26() {
         assumeTrue(isParrotParser());
 
         //@formatter:off
@@ -678,7 +678,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic25() {
+    public void testCompileStatic27() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -700,7 +700,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic26() {
+    public void testCompileStatic28() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -722,7 +722,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic27() {
+    public void testCompileStatic29() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -746,7 +746,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic28() {
+    public void testCompileStatic30() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -769,7 +769,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test // https://github.com/groovy/groovy-eclipse/issues/1411
-    public void testCompileStatic29() {
+    public void testCompileStatic31() {
         //@formatter:off
         String[] sources = {
             "Main.groovy",
@@ -793,7 +793,7 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
     }
 
     @Test
-    public void testCompileStatic30() {
+    public void testCompileStatic32() {
         assumeTrue(isParrotParser());
 
         //@formatter:off
@@ -814,6 +814,29 @@ public final class StaticCompilationTests extends GroovyCompilerTestSuite {
         //@formatter:on
 
         runConformTest(sources);
+    }
+
+    @Test // https://github.com/groovy/groovy-eclipse/issues/1726
+    public void testCompileStatic33() {
+        //@formatter:off
+        String[] sources = {
+            "Main.groovy",
+            "@groovy.transform.CompileStatic\n" +
+            "double sum(int n) {\n" +
+            "  double[] array = new double[n]\n" +
+            "  for (int i = 0; i < n; i += 1) array[i] = i\n" +
+            "  double total = 0.0\n" +
+            "  for (int i = 0; i < n; i += 1) {\n" +
+            "    double x = array[i]\n" +
+            "    total += x\n" +
+            "  }\n" +
+            "  return total\n" +
+            "}\n" +
+            "print sum(4)\n",
+        };
+        //@formatter:on
+
+        runConformTest(sources, "6.0");
     }
 
     @Test

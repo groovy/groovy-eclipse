@@ -2361,7 +2361,7 @@ final class SemanticHighlightingTests extends GroovyEclipseTestSuite {
                 new HighlightedTypedPosition(contents.indexOf('z;'), 1, UNKNOWN),
                 new HighlightedTypedPosition(contents.indexOf(' suffix'), 7, STRING))
         } else {
-            def htp = [
+            def expected = [
                 new HighlightedTypedPosition(contents.indexOf('"'), contents.length(), GSTRING),
                 new HighlightedTypedPosition(contents.indexOf('prefix '), 7, STRING),
                 new HighlightedTypedPosition(contents.indexOf('def'), 3, KEYWORD),
@@ -2374,9 +2374,9 @@ final class SemanticHighlightingTests extends GroovyEclipseTestSuite {
                 new HighlightedTypedPosition(contents.indexOf(' suffix'), 7, STRING)
             ]
             if (isAtLeastGroovy(40))
-                htp.add(3, new HighlightedTypedPosition(contents.indexOf('int'), 3, KEYWORD))
+                expected.add(new HighlightedTypedPosition(contents.indexOf('int'), 3, KEYWORD))
 
-            assertHighlighting(contents, htp as HighlightedTypedPosition[])
+            assertHighlighting(contents, expected as HighlightedTypedPosition[])
         }
     }
 
@@ -2439,12 +2439,16 @@ final class SemanticHighlightingTests extends GroovyEclipseTestSuite {
     void testGStringNew3() {
         String contents = '"${ new int[4][2] }"'
 
-        assertHighlighting(contents,
+        def expected = [
             new HighlightedTypedPosition(contents.indexOf('"'), contents.length(), GSTRING),
             new HighlightedTypedPosition(contents.indexOf('new'), 3, KEYWORD),
-            new HighlightedTypedPosition(contents.indexOf('int'), 3, KEYWORD),
             new HighlightedTypedPosition(contents.indexOf('4'), 1, NUMBER),
-            new HighlightedTypedPosition(contents.indexOf('2'), 1, NUMBER))
+            new HighlightedTypedPosition(contents.indexOf('2'), 1, NUMBER)]
+
+        if (isParrotParser() && isAtLeastGroovy(40)) // see GROOVY-4620 and GRECLIPSE-951
+            expected.add(new HighlightedTypedPosition(contents.indexOf('int'), 3, KEYWORD))
+
+        assertHighlighting(contents, expected as HighlightedTypedPosition[])
     }
 
     @Test
@@ -2453,13 +2457,17 @@ final class SemanticHighlightingTests extends GroovyEclipseTestSuite {
 
         String contents = '"${ new int[]{1,2,3} }"'
 
-        assertHighlighting(contents,
+        def expected = [
             new HighlightedTypedPosition(contents.indexOf('"'), contents.length(), GSTRING),
             new HighlightedTypedPosition(contents.indexOf('new'), 3, KEYWORD),
-            new HighlightedTypedPosition(contents.indexOf('int'), 3, KEYWORD),
             new HighlightedTypedPosition(contents.indexOf('1'), 1, NUMBER),
             new HighlightedTypedPosition(contents.indexOf('2'), 1, NUMBER),
-            new HighlightedTypedPosition(contents.indexOf('3'), 1, NUMBER))
+            new HighlightedTypedPosition(contents.indexOf('3'), 1, NUMBER)]
+
+        if (isAtLeastGroovy(40)) // see GROOVY-4620 and GRECLIPSE-951
+            expected.add(new HighlightedTypedPosition(contents.indexOf('int'), 3, KEYWORD))
+
+        assertHighlighting(contents, expected as HighlightedTypedPosition[])
     }
 
     @Test
