@@ -199,10 +199,6 @@ Replace e4.42 with a different option to build it for another Eclipse version:
 * e4.41
 * e4.40
 * e4.39
-* e4.38
-* e4.37
-* e4.36
-* e4.35
 
 Tests will be executed as part of the build.  To skip them, append this option to the command: `-Dmaven.test.skip=true`.
 

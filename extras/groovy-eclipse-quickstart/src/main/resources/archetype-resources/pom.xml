@@ -64,7 +64,7 @@
           <dependency>
             <groupId>org.codehaus.groovy</groupId>
             <artifactId>groovy-eclipse-batch</artifactId>
-            <version>3.0.25-07</version>
+            <version>3.0.25-08</version>
           </dependency>
         </dependencies>
       </plugin>
