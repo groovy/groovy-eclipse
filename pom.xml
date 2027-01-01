@@ -6,15 +6,15 @@
 	<packaging>pom</packaging>
 
 	<!-- To run this build, use the following commands (depending on what you are trying to do):
-		mvn clean verify -Pe4.42
-		mvn clean deploy -Pe4.42 -Prelease
+		mvn clean verify -Dmaven.resolver.validation=MILD -Pe4.42
+		mvn clean deploy -Dmaven.resolver.validation=MILD -Pe4.42 -Prelease
 	-->
 
 	<properties>
 		<!-- See https://www.eclipse.org/tycho/sitedocs/index.html -->
-		<tycho-version>5.0.3</tycho-version>
+		<tycho-version>5.0.4</tycho-version>
 		<!-- See https://www.eclipse.org/tycho/sitedocs/tycho-extras/index.html -->
-		<tycho-extras-version>5.0.3</tycho-extras-version>
+		<tycho-extras-version>5.0.4</tycho-extras-version>
 
 		<!-- Versions of groovy compiler components to use for building. Some bundles,
 			mostly test related, have Groovy code that can't be compiled with standard
@@ -26,6 +26,7 @@
 		<!-- This should align with the oldest supported Groovy version. -->
 		<groovy-eclipse-batch-version>3.0.25-08</groovy-eclipse-batch-version>
 
+		<project.build.outputTimestamp>${maven.build.timestamp}</project.build.outputTimestamp>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
 		<!-- Used by tycho-packaging-plugin to add Eclipse-SourceReferences to plugins. -->
